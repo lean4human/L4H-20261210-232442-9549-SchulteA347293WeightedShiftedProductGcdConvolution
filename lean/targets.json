@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232442-9549-SchulteA347293WeightedShiftedProductGcdConvolution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\varphi$ be Euler's totient function, let $\\mu$ be the Möbius function, and put $s(n)=n^2$. For arithmetic functions $g$ and $h$, define their Dirichlet convolution by\n$$\n(g*h)(n)=\\sum_{d\\mid n} g(d)h(n/d),\n$$\nwhere the sum runs over the positive divisors of $n$. Write $\\cdot$ for pointwise multiplication.\n\nFor an arithmetic function $f$ and a positive integer $n$, set\n$$\na_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}\n f\\!\\left(\\gcd\\!\\left(1+(i-1)(k-1),n\\right)\\right).\n$$\nProve that for every $f$ and every $n\\ge 1$,\n$$\na_f(n)=\\bigl(s*[\\varphi\\cdot(\\mu*f)]\\bigr)(n).\n$$",
+          "title": "Schulte’s OEIS A347293 conjecture on weighted shifted-product gcd sums",
+          "value": "The identity expresses the weighted gcd sum for every arithmetic function as a Dirichlet convolution. The identity weight recovers the row sums of the OEIS triangle."
+        },
+        "zh": {
+          "statement": "设 $\\varphi$ 为欧拉函数，$\\mu$ 为莫比乌斯函数，并令 $s(n)=n^2$。算术函数 $g$ 和 $h$ 的狄利克雷卷积定义为\n$$\n(g*h)(n)=\\sum_{d\\mid n} g(d)h(n/d),\n$$\n其中求和遍历 $n$ 的正因数。用 $\\cdot$ 表示逐点乘法。\n\n给定算术函数 $f$ 和正整数 $n$，令\n$$\na_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}\n f\\!\\left(\\gcd\\!\\left(1+(i-1)(k-1),n\\right)\\right).\n$$\n证明对每个 $f$ 和每个 $n\\ge 1$，都有\n$$\na_f(n)=\\bigl(s*[\\varphi\\cdot(\\mu*f)]\\bigr)(n).\n$$",
+          "title": "Schulte 关于 OEIS A347293 加权平移乘积最大公因数和的猜想",
+          "value": "这一恒等式把任意算术函数加权的最大公因数和写成狄利克雷卷积。取恒等权重即得到 OEIS 三角形的行和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "OEIS A347293, the convolution identity in the second paragraph of Comments.",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte proposed the weighted convolution identity in the Comments section. The Formula section records its row-sum specialization.",
+        "revision": "15f531f7ec33d46be951630a561dc66e102e440c",
+        "sha256": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971"
+      },
+      "state": "preparing",
+      "target_digest": "27dcadbab30b1a3d44d104ca07b002693c123529982d7880250917592cd6b030"
+    }
+  }
 }
