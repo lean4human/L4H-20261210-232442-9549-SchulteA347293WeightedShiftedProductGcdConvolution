@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the only weight argument is one. At every positive index the greatest common divisor and all relevant complementary divisor quotients are positive.",
+      "clause": "arithmetic-function-domain",
+      "conclusion": "Complex singleton indicators determine the integer coefficient of every weight value. Equal coefficients yield the ring-valued equality by the canonical map, and the complex numbers are an admissible ring.",
+      "definitions": "The source leaves the codomain implicit. Both displayed sides are finite integer linear combinations of weight values at positive integers.",
+      "dependencies": "Mathlib supplies the CommRing typeclass, natural casts for the square and totient, and integer casts for the signed Möbius values.",
+      "hypotheses": "Positivity of the index is the only numeric hypothesis. The weight is arbitrary, with its value at zero unconstrained.",
+      "nonvacuity": "The ring of integers and the complex numbers both give concrete instances, and constant and singleton weights are available for every positive index.",
+      "quantifiers": "Lean quantifies over each commutative ring with identity, every natural-number function valued in that ring, and every positive natural index.",
+      "scope_and_credit": "The codomain clarification is an equivalent formalization of Werner Schulte’s source assertion, whose arithmetic function is expressly arbitrary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At outer divisor one or at the full index the same positive divisor convention applies. When the inner index is one its divisor sum has one term.",
+      "clause": "divisor-convolution-definitions",
+      "conclusion": "The outer divisor supplies the square, its complementary quotient supplies the totient, and each inner divisor supplies a Möbius value multiplied by the weight of the inner complementary quotient.",
+      "definitions": "The square sequence, Euler’s totient and the Möbius function agree with the three OEIS sequence identifiers, and the written dot denotes pointwise multiplication.",
+      "dependencies": "Mathlib supplies positive natural divisors, exact natural quotients at divisors, natural totient and the integer-valued arithmetic-function Möbius coefficients.",
+      "hypotheses": "Positivity of the index makes every chosen divisor and both complementary quotients positive, so each displayed convolution term is defined.",
+      "nonvacuity": "Each positive index has divisor one, and the complementary quotient also has divisor one, so both divisor ranges contain a term.",
+      "quantifiers": "The convolution convention applies at each positive argument. Each outer divisor and each divisor of its positive quotient occurs once.",
+      "scope_and_credit": "The frozen text expands Schulte’s named sequences and convolution notation, preserving the order of the nested convolution and the pointwise product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the source pair consists of two ones, the Lean pair consists of two zeros, and the weight is evaluated at one.",
+      "clause": "weighted-gcd-window",
+      "conclusion": "Both presentations add the same weight values with the same multiplicities by the bijection that subtracts one from each index.",
+      "definitions": "The weight is applied to the greatest common divisor of one plus the product of the shifted indices and the row index.",
+      "dependencies": "The Lean expression uses two finite range sums and Mathlib’s natural greatest common divisor with the shifted-product argument in the first slot.",
+      "hypotheses": "A positive row index gives a positive greatest common divisor. Shifting each source index by one maps it to a natural number within the corresponding range.",
+      "nonvacuity": "Each positive index has a first source pair and a corresponding zero pair in Lean, so the double sum is over a nonempty window.",
+      "quantifiers": "The source indices independently run from one through the positive index, inclusive. Subtracting one gives exactly the two Lean finite ranges.",
+      "scope_and_credit": "The weighted double sum is defined in Schulte’s Comments paragraph. Applying the identity weight recovers the triangle described in the Name field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the right side weighs the value at one by three unit coefficients, and the left side is that same weight value.",
+      "clause": "universal-convolution-identity",
+      "conclusion": "Lean expresses the two sides of the conjectured equality with the double sum on the left and the nested divisor sum on the right, preserving the proof direction.",
+      "definitions": "The square function is convolved with the pointwise product of the totient and the Dirichlet convolution of the Möbius function with the weight.",
+      "dependencies": "The correspondence expands standard Dirichlet convolution in terms of the divisors of positive natural numbers. It uses no external proof declaration.",
+      "hypotheses": "The positivity premise preserves the stated summation domains. The equality does not require the weight to be multiplicative or have any specified value at one.",
+      "nonvacuity": "Arbitrary functions and all positive indices satisfy the explicit domain conditions, so the statement imposes a genuine universal equality.",
+      "quantifiers": "The equality is asserted for every ring-valued weight and every positive natural index, with both sums instantiated at the same index.",
+      "scope_and_credit": "Credit for the general equality goes to Werner Schulte at the OEIS Comments locator. The archived Trureturing declaration proves the separately stated identity-weight specialization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "388b7498ab4ce1a6dbc50f7b1d090125d159dbf6bd3d74bfee09e5c1c8111468",
+  "repository": "lean4human/L4H-20261210-232442-9549-SchulteA347293WeightedShiftedProductGcdConvolution",
+  "reviewer_operation": "site-review-ghTBV6c_Y5MC0k-znW7szWtbTczxtRj1I08y3A966ZU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the complete independently stated weighted equality in the second Comments paragraph of the frozen OEIS entry. They cover the arbitrary weight and positive index, the square, totient and Möbius definitions, the double sum and its shifted indices, and the nested convolution conclusion. The outside convolution’s closing parenthesis belongs before the source’s definition of convolution. The separately stated Formula conjecture is the identity-weight specialization. The conditional multiplicativity observation follows from the weighted equality and the closure properties of normalized multiplicative functions.",
+  "source_digest": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971",
+  "target_id": "proposition"
+}
