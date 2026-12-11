@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be any commutative ring with identity and let $f\\colon\\mathbb{Z}_{>0}\\to R$ be any function. Integer-valued coefficients are mapped to $R$ by the canonical map. The OEIS entry leaves the codomain implicit. The ring-valued formulation is equivalent to the usual complex-valued identity since testing that identity on the indicator function of each singleton shows equality of the integer coefficients of each function value.",
+      "id": "arithmetic-function-domain",
+      "lean_fragment": "  ∀ (R : Type) [CommRing R] (f : ℕ → R) (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\varphi$ be Euler's totient function, let $\\mu$ be the Möbius function, and put $s(n)=n^2$. For arithmetic functions $g$ and $h$, define their Dirichlet convolution by\n$$\n(g*h)(n)=\\sum_{d\\mid n} g(d)h(n/d),\n$$\nwhere the sum runs over the positive divisors of $n$. Write $\\cdot$ for pointwise multiplication.",
+      "id": "divisor-convolution-definitions",
+      "lean_fragment": "    Finset.sum n.divisors (fun d =>\n      (d : R) ^ 2 * (Nat.totient (n / d) : R) *\n        Finset.sum (n / d).divisors (fun e =>\n          (ArithmeticFunction.moebius e : R) * f ((n / d) / e)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an arithmetic function $f$ and a positive integer $n$, set\n$$\na_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}\n f\\!\\left(\\gcd\\!\\left(1+(i-1)(k-1),n\\right)\\right).\n$$",
+      "id": "weighted-gcd-window",
+      "lean_fragment": "    Finset.sum (Finset.range n) (fun x =>\n      Finset.sum (Finset.range n) (fun y => f (Nat.gcd (1 + x * y) n))) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $f$ and every $n\\ge 1$,\n$$\na_f(n)=\\bigl(s*[\\varphi\\cdot(\\mu*f)]\\bigr)(n).\n$$",
+      "id": "universal-convolution-identity",
+      "lean_fragment": "  ∀ (R : Type) [CommRing R] (f : ℕ → R) (n : ℕ), 0 < n →\n    Finset.sum (Finset.range n) (fun x =>\n      Finset.sum (Finset.range n) (fun y => f (Nat.gcd (1 + x * y) n))) =\n    Finset.sum n.divisors (fun d =>\n      (d : R) ^ 2 * (Nat.totient (n / d) : R) *\n        Finset.sum (n / d).divisors (fun e =>\n          (ArithmeticFunction.moebius e : R) * f ((n / d) / e)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15f531f7ec33d46be951630a561dc66e102e440c",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture expresses each weighted row sum as the Dirichlet convolution of the square function with the pointwise product of Euler’s totient function and the Möbius transform of the weight. It applies at every positive index and includes the usual row sum by taking the identity weight.",
+      "credit": "Werner Schulte proposed the arbitrary-weight equality in the second Comments paragraph of OEIS A347293. The Author field dates the entry January 23, 2022. The Formula section separately states the identity-weight row-sum conjecture.",
+      "motivation": "The triangle sums greatest common divisors of one plus a product of shifted indices. An arbitrary arithmetic weight asks how the whole distribution of those divisors contributes to each row sum.",
+      "statement": "Let $\\varphi$ be Euler's totient function, let $\\mu$ be the Möbius function, and put $s(n)=n^2$. For arithmetic functions $g$ and $h$, define their Dirichlet convolution by\n$$\n(g*h)(n)=\\sum_{d\\mid n} g(d)h(n/d),\n$$\nwhere the sum runs over the positive divisors of $n$. Write $\\cdot$ for pointwise multiplication.\n\nFor an arithmetic function $f$ and a positive integer $n$, set\n$$\na_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}\n f\\!\\left(\\gcd\\!\\left(1+(i-1)(k-1),n\\right)\\right).\n$$\nProve that for every $f$ and every $n\\ge 1$,\n$$\na_f(n)=\\bigl(s*[\\varphi\\cdot(\\mu*f)]\\bigr)(n).\n$$",
+      "title": "Schulte’s OEIS A347293 conjecture on weighted shifted-product gcd sums"
+    },
+    "zh": {
+      "contribution": "猜想将每个加权行和表示为平方函数与另一个算术函数的狄利克雷卷积。后一个函数是欧拉函数与权重的莫比乌斯变换的逐点乘积。恒等权重给出原三角形的通常行和。",
+      "credit": "任意权重等式由 Werner Schulte 在 OEIS A347293 评论栏第二段提出。作者栏记载的条目日期为二零二二年一月二十三日。公式栏另行列出恒等权重的行和猜想。",
+      "motivation": "这个三角形的各行来自平移后两指标的乘积加一与行指标的最大公因数。引入任意算术函数作为权重，可以研究各个最大公因数的分布如何决定加权行和。",
+      "statement": "设 $\\varphi$ 为欧拉函数，$\\mu$ 为莫比乌斯函数，并令 $s(n)=n^2$。算术函数 $g$ 和 $h$ 的狄利克雷卷积定义为\n$$\n(g*h)(n)=\\sum_{d\\mid n} g(d)h(n/d),\n$$\n其中求和遍历 $n$ 的正因数。用 $\\cdot$ 表示逐点乘法。\n\n给定算术函数 $f$ 和正整数 $n$，令\n$$\na_f(n)=\\sum_{i=1}^{n}\\sum_{k=1}^{n}\n f\\!\\left(\\gcd\\!\\left(1+(i-1)(k-1),n\\right)\\right).\n$$\n证明对每个 $f$ 和每个 $n\\ge 1$，都有\n$$\na_f(n)=\\bigl(s*[\\varphi\\cdot(\\mu*f)]\\bigr)(n).\n$$",
+      "title": "Schulte 关于 OEIS A347293 加权平移乘积最大公因数和的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232442-9549-SchulteA347293WeightedShiftedProductGcdConvolution",
+  "review_scope": {
+    "boundary_cases": "At index one there is one pair in the double sum and one divisor in each divisor sum. The greatest common divisor, totient, Möbius value and square are all one, giving the weight at one.",
+    "correspondence": {
+      "conclusion": "The finite double sum equals the expanded nested divisor sum for every allowed weight and index. The tracked Lean proposition is this equality in the positive proof direction.",
+      "correspondence": "Subtract one from both source indices to obtain the two finite ranges in Lean. With an outer divisor fixed, its quotient is the argument of the inner convolution. The inner divisor indexes the Möbius coefficient and its complementary divisor indexes the weight.",
+      "definitions": "The three sequence identifiers denote the square, totient, and Möbius functions. Read the inner Dirichlet convolution first, form the pointwise product with the totient function, and take the outer Dirichlet convolution with squares.",
+      "hypotheses": "The index is a positive natural number. The source leaves the weight codomain implicit, and the formal statement uses arbitrary weights in a commutative ring with identity and casts the integer coefficients to that ring.",
+      "reviewer": "site-review-ghTBV6c_Y5MC0k-znW7szWtbTczxtRj1I08y3A966ZU",
+      "scope": "The equality is an independent conjecture in the original Comments paragraph. The Formula section asks separately about the identity-weight specialization. Conditional multiplicativity follows from the equality and closure of normalized multiplicative functions.",
+      "source_statement": "Werner Schulte’s second Comments paragraph in OEIS A347293 conjectures a weighted shifted-product greatest-common-divisor convolution identity for every arithmetic function and every positive index."
+    },
+    "dependencies": "The declaration uses Mathlib for finite ranges, finite sums, natural-number greatest common divisors, divisors and totient, and the arithmetic-function Möbius value. It imports no external solution module.",
+    "domains": "All actually used weight arguments are positive, so its extension to zero in Lean is immaterial. Complex-valued singleton indicators isolate integer coefficients, and equality of these coefficients transfers to each commutative ring by the canonical map.",
+    "nonvacuity": "Index one and the integers instantiate the quantifiers. For larger positive indices the two finite ranges are nonempty, the divisor sums contain one, and weights remain arbitrary.",
+    "preparer": "site-publication-15f531f7ec33d46be951630a561dc66e102e440c",
+    "reviewer": "site-review-ghTBV6c_Y5MC0k-znW7szWtbTczxtRj1I08y3A966ZU",
+    "source_sha256": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971",
+    "target_digest": "27dcadbab30b1a3d44d104ca07b002693c123529982d7880250917592cd6b030"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "OEIS A347293, the convolution identity in the second paragraph of Comments.",
+    "path": "README.md",
+    "prior_credit": "Werner Schulte proposed the weighted convolution identity in the Comments section. The Formula section records its row-sum specialization.",
+    "revision": "15f531f7ec33d46be951630a561dc66e102e440c",
+    "sha256": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971"
+  },
+  "source_digest": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971",
+  "sources": {
+    "README.md": {
+      "sha256": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] (f : ℕ → R) (n : ℕ), 0 < n →\n    Finset.sum (Finset.range n) (fun x =>\n      Finset.sum (Finset.range n) (fun y => f (Nat.gcd (1 + x * y) n))) =\n    Finset.sum n.divisors (fun d =>\n      (d : R) ^ 2 * (Nat.totient (n / d) : R) *\n        Finset.sum (n / d).divisors (fun e =>\n          (ArithmeticFunction.moebius e : R) * f ((n / d) / e)))\n",
+    "state": "preparing",
+    "target_digest": "27dcadbab30b1a3d44d104ca07b002693c123529982d7880250917592cd6b030"
+  },
+  "target_id": "proposition"
+}

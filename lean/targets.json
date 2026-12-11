@@ -24,6 +24,30 @@
           "value": "这一恒等式把任意算术函数加权的最大公因数和写成狄利克雷卷积。取恒等权重即得到 OEIS 三角形的行和。"
         }
       },
+      "review": {
+        "boundary_cases": "At index one there is one pair in the double sum and one divisor in each divisor sum. The greatest common divisor, totient, Möbius value and square are all one, giving the weight at one.",
+        "correspondence": {
+          "conclusion": "The finite double sum equals the expanded nested divisor sum for every allowed weight and index. The tracked Lean proposition is this equality in the positive proof direction.",
+          "correspondence": "Subtract one from both source indices to obtain the two finite ranges in Lean. With an outer divisor fixed, its quotient is the argument of the inner convolution. The inner divisor indexes the Möbius coefficient and its complementary divisor indexes the weight.",
+          "definitions": "The three sequence identifiers denote the square, totient, and Möbius functions. Read the inner Dirichlet convolution first, form the pointwise product with the totient function, and take the outer Dirichlet convolution with squares.",
+          "hypotheses": "The index is a positive natural number. The source leaves the weight codomain implicit, and the formal statement uses arbitrary weights in a commutative ring with identity and casts the integer coefficients to that ring.",
+          "reviewer": "site-review-ghTBV6c_Y5MC0k-znW7szWtbTczxtRj1I08y3A966ZU",
+          "scope": "The equality is an independent conjecture in the original Comments paragraph. The Formula section asks separately about the identity-weight specialization. Conditional multiplicativity follows from the equality and closure of normalized multiplicative functions.",
+          "source_statement": "Werner Schulte’s second Comments paragraph in OEIS A347293 conjectures a weighted shifted-product greatest-common-divisor convolution identity for every arithmetic function and every positive index."
+        },
+        "dependencies": "The declaration uses Mathlib for finite ranges, finite sums, natural-number greatest common divisors, divisors and totient, and the arithmetic-function Möbius value. It imports no external solution module.",
+        "domains": "All actually used weight arguments are positive, so its extension to zero in Lean is immaterial. Complex-valued singleton indicators isolate integer coefficients, and equality of these coefficients transfers to each commutative ring by the canonical map.",
+        "evidence": {
+          "audit_sha256": "a1913ae96bf20dd4e693abdce7dea7bf2d9c815a7ddf661fd75ef85451e86f49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "388b7498ab4ce1a6dbc50f7b1d090125d159dbf6bd3d74bfee09e5c1c8111468"
+        },
+        "nonvacuity": "Index one and the integers instantiate the quantifiers. For larger positive indices the two finite ranges are nonempty, the divisor sums contain one, and weights remain arbitrary.",
+        "preparer": "site-publication-15f531f7ec33d46be951630a561dc66e102e440c",
+        "reviewer": "site-review-ghTBV6c_Y5MC0k-znW7szWtbTczxtRj1I08y3A966ZU",
+        "source_sha256": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971",
+        "target_digest": "27dcadbab30b1a3d44d104ca07b002693c123529982d7880250917592cd6b030"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "15f531f7ec33d46be951630a561dc66e102e440c",
         "sha256": "d24fab0f2cf86db596190ef8ce23aaa5735094f1107f3176d2eb116bb6851971"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27dcadbab30b1a3d44d104ca07b002693c123529982d7880250917592cd6b030"
     }
   }
